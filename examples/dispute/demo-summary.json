@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "coupons_pre_signed_and_sent_without_witness": true,
+    "hash_ledger_valid_after_reopen": true,
+    "missing_receipt_materials_only": true,
+    "normal_conflict_authorized_beat_3": true,
+    "outbox_count_after_reopen_blocks": 2,
+    "restored_nonmutex_graph_no_send": true,
+    "revoked_b_grant_blocks_stale_permission": true,
+    "unauthorized_rejection_no_time_leak": true,
+    "witness_absence_holds": true,
+    "witness_letter_sent_only_beat3": true
+  },
+  "final_ledger": {
+    "events": 40,
+    "tip": "sha256:0bf04c7eaf5cc1d56e511ff5b58d75c2b21108392ed830f27df7d2bdb22a2c0a",
+    "valid": true
+  },
+  "outbox_files": [
+    "/workspace/dispute-demo-state/main-case/appeal-desk/outbox/EXT-HALL-X/RN-365170162858.json",
+    "/workspace/dispute-demo-state/main-case/appeal-desk/outbox/HALL-YI-B/RN-01efead2be6b.json"
+  ],
+  "root": "/workspace/dispute-demo-state"
+}

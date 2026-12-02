@@ -129,3 +129,73 @@ OLD_DIGEST=$(./duty-tape --root /tmp/duty-old status |
 ```
 
 撤销令是后续效力控制和追加审计事件，不是历史橡皮擦：已复制到其他值班台的文件不会被本程序删除，`table_copied/external_copy_noticed` 事件也仍在哈希链账本中。
+
+## 涉密用柜重岗争议受理（新增 `duty_tape.dispute`）
+
+针对“同一人是否在同一拍串了两处互斥实柜”的申诉，新增了独立于磁带挂载视图的争议台。它仍复用本仓库的规范 JSON、HMAC 测试封条和只追加哈希账本思路，但证据对象是门房自留的接班/离班回条、启用中的拍级点名表和实地柜图版本。
+
+### 外馆最终能拿到哪段证明
+
+外馆**不能拿到包含全部拍和绝对员号的原始回条包**。程序只放行授权区间内的最小证明，二选一实现（本仓库两种都实现并测试）：
+
+1. **共认可见证岗新签函（`witness`）**：见证岗核验内部冲突后，签发最少字段的 `witness-conflict-letter/v1`。外馆无须持有原回条，只需验见证署名并对照实地柜图。函中只有申请内别名、日期、授权拍窗口、两个实柜定位、柜图/回条可查引用和见证签名。
+2. **两侧门房配套短联（`coupons`）**：甲、乙门房分别在真实回条摘要上签出 `gate-short-coupon/v1`，两张短联共用 `pair_id/case_id/beat/person_alias`，并裁剪到申诉方获授权的 `[3,4)` 第三拍窗口。申诉方逐张验签；中心见证席缺岗不影响该法收证。老式门房未作短联时，必须先补签或留待，不能用旧回条替代短联投递。
+
+正常合成案中，甲回条覆盖 inclusive 第 1–4 拍（归一化半开区间 `[1,5)`），乙回条覆盖第 3–5 拍（`[3,6)`），内部相遇区间为 `[3,5)`（第 3、4 拍）。申诉方对两柜都只有“第三拍到下一拍”的 `[3,4)` 授权，因此对外通知只包含 **beat 3**；第 4 拍和绝对员号 `E-7741` 只留在值班席内部评估/审计中。
+
+### 受理与判定规则
+
+- 申诉台独立登记请求方、每个柜位/日期/拍窗口的查看授权、最迟办结拍和可做第三方签认的见证/门房。
+- 先验签并核对启用点名表与门房回条；有排班但没有可核验真实到岗件时，状态为 `materials_required`，只回“资料待补”，不推断冲突。
+- 回条按 `(员工内部号, 实柜物理 ID)` 分组；同一实柜上重叠/重复回条合并为一个在岗区间。**柜号文本或显示名相同不等于同一实柜**；柜图按 `graph_id/version` 保存，逻辑柜号在新版图中可指向另一个物理柜。
+- 只有当前启用柜图把两个物理柜列为互斥，且同一内部员工的合并区间相交，才形成冲突。
+- 发出前重新检查请求方对冲突涉及的**两个柜**在该拍的当前有效授权、办结拍和签证条件。旧授权、已撤销授权、已换柜图或已失效签函都不能寄出。
+- 所有阻断都生成 `dispute-rejection-receipt/v1`。对外拒件只有原因码和通用提示，不带冲突拍、相遇区间、原始时刻、实柜号或绝对员号；内部完整原因只进入本地审计账本。
+
+### 合成演示与测试
+
+运行完整争议测试（含两种签证法、重开持久化和 CLI 端到端）：
+
+```bash
+python3 -m unittest tests.test_dispute -v
+```
+
+运行带叙事输出的合成演示；默认写入 `/workspace/dispute-demo-state/`（已加入 `.gitignore`），也可指定临时目录：
+
+```bash
+python3 demo_dispute.py
+python3 -m duty_tape.dispute_demo --root /tmp/dispute-demo
+./duty-tape dispute-demo --root /tmp/dispute-demo
+```
+
+演示按要求连续验证：
+
+| 合成条件 | 程序结果 |
+|---|---|
+| 甲第 1–4 拍、乙第 3–5 拍；两实柜互斥；申诉方仅看第三拍；签证齐备 | 发出只含 beat 3 的重岗通知/签函；coupon 法发出两张裁剪短联 |
+| 见证岗临时缺席 | `witness_absent`，该拍候办，不写 outbox |
+| 两侧门房尚未作短联 | `coupon_package_missing`；补签后两张联可逐张验签，且见证仍缺席也能寄 |
+| 重新打开旧案并换入真实恢复柜表：原乙柜编号指向不互斥第三柜 C-03 | `mutex_not_established`，不发新通知；旧通知和审计事实保留 |
+| 柜图回取先前互斥版，但单独撤销申诉方乙柜查看权 | `not_authorized`，即使旧签函仍在也不得按旧许可寄出 |
+| 班册有安排但缺真实到岗回条 | `materials_required`，只要求补交可核验回条 |
+| 另一请求方无授权 | 内部可见完整 `[3,5)` 重叠，对外拒件不含未披露时间/员号/实柜 |
+
+演示状态包含：
+
+```text
+dispute-demo-state/
+  main-case/
+    synthetic-records.json       # 合成柜图、点名、回条、案件
+    appeal-desk/
+      dispute-state.json         # 请求方、授权、柜图、回条、案件、签函/短联/通知
+      dispute-ledger.jsonl       # 哈希链审计事件
+      outbox/<recipient>/*.json  # 实际写出的最小通知
+  external-hall/
+    cabinet-graph.json
+    delivered-two-short-coupons.json
+  missing-materials/
+  unauthorized-party/
+  demo-summary.json              # 全部断言检查结果
+```
+
+代码入口为 `duty_tape.dispute.DisputeDesk`，外部验签函数为 `check_witness_letter` 和 `check_coupon_delivery`；合成世界构造器在 `duty_tape.dispute_scenario.build_standard_world`，本次演示生成的合成输入也留存于 `examples/dispute/synthetic-records.json`，运行结果摘要在 `examples/dispute/demo-summary.json`。与磁带封条器一样，争议演示使用公开测试 HMAC 密钥，只用于可复现实验；生产部署应替换为真正的门房/见证签名设备和非对称签名。

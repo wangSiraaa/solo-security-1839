@@ -13,6 +13,7 @@ from .protocol import ProtocolError, build_artifact, dependency_pin, seal_artifa
 from .query import QueryEndpoint, QueryError
 from .receiver import RecoveryError, RecoveryTerminal
 from .sealer import ReceiptError, TestSealer, new_revocation
+from .dispute import DisputeError
 
 
 def _print_json(obj: Any) -> None:
@@ -288,6 +289,12 @@ def cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_dispute_demo(args: argparse.Namespace) -> int:
+    from .dispute_demo import main as dispute_demo_main
+
+    return int(dispute_demo_main([] if not args.root else ["--root", args.root]))
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="duty-tape", description=__doc__)
     p.add_argument("--root", default="./duty-terminal-state", help="terminal state directory")
@@ -385,6 +392,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--port", type=int, default=8765)
     sp.set_defaults(func=cmd_serve)
 
+    sp = sub.add_parser("dispute-demo", help="run the synthetic locker double-posting reopen demo")
+    sp.add_argument("--root", default=None, help="demo state/output root")
+    sp.set_defaults(func=cmd_dispute_demo)
+
     return p
 
 
@@ -393,7 +404,7 @@ def main(argv: List[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args))
-    except (RecoveryError, QueryError, ReceiptError, ProtocolError, OSError) as e:
+    except (RecoveryError, QueryError, ReceiptError, ProtocolError, DisputeError, OSError) as e:
         _print_json({"error": str(e)})
         return 1
 

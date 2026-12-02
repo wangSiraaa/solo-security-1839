@@ -1,0 +1,242 @@
+{
+  "case": {
+    "alias_map": {},
+    "assessment": null,
+    "attestation": {},
+    "case_id": "CASE-OLD-0001",
+    "created_at": "2026-11-20T12:00:00+00:00",
+    "date": "2026-11-20",
+    "deadline_beat": 20,
+    "evaluations": [],
+    "graph_id": null,
+    "history": [
+      {
+        "actor": "EXT-HALL-X",
+        "at_beat": 5,
+        "event": "appeal_received",
+        "time": "2026-11-20T12:00:00+00:00"
+      }
+    ],
+    "locker_ids": [
+      "L-JIA-A",
+      "L-YI-B"
+    ],
+    "notice_ids": [],
+    "preferred_method": "witness",
+    "recipient_id": "HALL-YI-B",
+    "reopen_history": [],
+    "requester_id": "EXT-HALL-X",
+    "roster_id": null,
+    "schema": "duty-tape.dispute-case/v1",
+    "status": "received",
+    "submitted_beat": 5,
+    "title": "合成旧班同一员串两互斥柜争议",
+    "witness_id": "witness-W1"
+  },
+  "date": "2026-11-20",
+  "fixed_now": "2026-11-20T12:00:00+00:00",
+  "grant_a_id": "GRANT-VIEW-A-B3",
+  "grant_b_id": "GRANT-VIEW-B-B3",
+  "graph": {
+    "description": "合成先前一版实地柜图：A-01 与 B-02 是互斥实柜",
+    "graph_id": "CAB-GRAPH-OLD-20261120",
+    "issued_at": "2026-11-20T12:00:00+00:00",
+    "mutex_groups": [
+      [
+        "PHYS-JIA-A1",
+        "PHYS-YI-B1"
+      ]
+    ],
+    "nodes": [
+      {
+        "area_id": "AREA-SECURE-1",
+        "hall_id": "HALL-JIA",
+        "locker_id": "L-JIA-A",
+        "locker_number": "A-01",
+        "physical_locker_id": "PHYS-JIA-A1"
+      },
+      {
+        "area_id": "AREA-SECURE-1",
+        "hall_id": "HALL-YI",
+        "locker_id": "L-YI-B",
+        "locker_number": "B-02",
+        "physical_locker_id": "PHYS-YI-B1"
+      }
+    ],
+    "schema": "duty-tape.locker-graph/v1",
+    "signature": {
+      "document_digest": "sha256:b0c84f7e3aedfe6a3b62dadf0b3122cdf49e4e0bc3eb753e50585055f445b26a",
+      "mac": "718ee9b534949b3e9abe6e8dd21d0d2f9c7f70a06a4c44d073a559336189422a",
+      "record_id": "CAB-GRAPH-OLD-20261120",
+      "schema": "duty-tape.locker-graph/v1",
+      "sealer_id": "field-map",
+      "signed_at_beat": null,
+      "signer_id": "field-map"
+    },
+    "version": 1,
+    "workspace_evidence": [
+      "WE-FIELD-SURVEY-OLD-01",
+      "WE-WORK-AREA-SHARED-01"
+    ]
+  },
+  "receipts": [
+    {
+      "actual_events": [
+        {
+          "at": "2026-11-20T01:00:00+00:00",
+          "at_beat": 1,
+          "type": "check_in"
+        },
+        {
+          "at": "2026-11-20T04:00:00+00:00",
+          "at_beat": 4,
+          "type": "check_out"
+        }
+      ],
+      "date": "2026-11-20",
+      "duplicate_of": null,
+      "employee_id": "E-7741",
+      "employee_name": "合成同一员",
+      "end_at": "2026-11-20T04:00:00+00:00",
+      "first_beat": 1,
+      "gate_id": "GATE-JIA-A1",
+      "hall_id": "HALL-JIA",
+      "id": "GR-JIA-A-001",
+      "last_beat": 4,
+      "locker_id": "L-JIA-A",
+      "receipt_id": "GR-JIA-A-001",
+      "retained_by_gate": "GATE-JIA-A1",
+      "schema": "duty-tape.gate-return-receipt/v1",
+      "signature": {
+        "document_digest": "sha256:d90029d8b8f7edd94b9998a952e4984c9ae0ccc89210100c37b51cdda0a7285c",
+        "mac": "ff0231da70940de205a66dbc5302d76d7d9441712055e68c54eeed47806a0024",
+        "record_id": "GR-JIA-A-001",
+        "schema": "duty-tape.gate-return-receipt/v1",
+        "sealer_id": "gate-A",
+        "signed_at_beat": null,
+        "signer_id": "gate-A"
+      },
+      "signer_id": "gate-A",
+      "source": "gatehouse self-retained incoming/outgoing return slip",
+      "start_at": "2026-11-20T01:00:00+00:00"
+    },
+    {
+      "actual_events": [
+        {
+          "at": "2026-11-20T02:00:00+00:00",
+          "at_beat": 2,
+          "type": "check_in"
+        },
+        {
+          "at": "2026-11-20T04:00:00+00:00",
+          "at_beat": 4,
+          "type": "check_out"
+        }
+      ],
+      "date": "2026-11-20",
+      "duplicate_of": "GR-JIA-A-001",
+      "employee_id": "E-7741",
+      "employee_name": "合成同一员",
+      "end_at": "2026-11-20T04:00:00+00:00",
+      "first_beat": 2,
+      "gate_id": "GATE-JIA-A1",
+      "hall_id": "HALL-JIA",
+      "id": "GR-JIA-A-001-DUP",
+      "last_beat": 4,
+      "locker_id": "L-JIA-A",
+      "receipt_id": "GR-JIA-A-001-DUP",
+      "retained_by_gate": "GATE-JIA-A1",
+      "schema": "duty-tape.gate-return-receipt/v1",
+      "signature": {
+        "document_digest": "sha256:8e1cebcd17cfd678185a55a1cbb8bf990f593a0cad754f10cb8f0f7bb9186fb9",
+        "mac": "ad4dd4d72e19c33f5af65195eeb316b098b7f23a5c0c1dec139c2da7d8900bdf",
+        "record_id": "GR-JIA-A-001-DUP",
+        "schema": "duty-tape.gate-return-receipt/v1",
+        "sealer_id": "gate-A",
+        "signed_at_beat": null,
+        "signer_id": "gate-A"
+      },
+      "signer_id": "gate-A",
+      "source": "gatehouse self-retained incoming/outgoing return slip",
+      "start_at": "2026-11-20T02:00:00+00:00"
+    },
+    {
+      "actual_events": [
+        {
+          "at": "2026-11-20T03:00:00+00:00",
+          "at_beat": 3,
+          "type": "check_in"
+        },
+        {
+          "at": "2026-11-20T05:00:00+00:00",
+          "at_beat": 5,
+          "type": "check_out"
+        }
+      ],
+      "date": "2026-11-20",
+      "duplicate_of": null,
+      "employee_id": "E-7741",
+      "employee_name": "合成同一员",
+      "end_at": "2026-11-20T05:00:00+00:00",
+      "first_beat": 3,
+      "gate_id": "GATE-YI-B1",
+      "hall_id": "HALL-YI",
+      "id": "GR-YI-B-001",
+      "last_beat": 5,
+      "locker_id": "L-YI-B",
+      "receipt_id": "GR-YI-B-001",
+      "retained_by_gate": "GATE-YI-B1",
+      "schema": "duty-tape.gate-return-receipt/v1",
+      "signature": {
+        "document_digest": "sha256:d267974f0128c448b3c882bc82912839c662149c2204e50d59d5c95a974d81a4",
+        "mac": "495ba224417fe674e76508cb20ed95c6fa19d07aa9a9773e060b204d004c59b4",
+        "record_id": "GR-YI-B-001",
+        "schema": "duty-tape.gate-return-receipt/v1",
+        "sealer_id": "gate-B",
+        "signed_at_beat": null,
+        "signer_id": "gate-B"
+      },
+      "signer_id": "gate-B",
+      "source": "gatehouse self-retained incoming/outgoing return slip",
+      "start_at": "2026-11-20T03:00:00+00:00"
+    }
+  ],
+  "roster": {
+    "date": "2026-11-20",
+    "issued_by": "duty-office",
+    "roster_id": "ROSTER-20261120-BEATS",
+    "rows": [
+      {
+        "date": "2026-11-20",
+        "employee_id": "E-7741",
+        "employee_name": "合成同一员",
+        "first_beat": 1,
+        "last_beat": 4,
+        "locker_id": "L-JIA-A",
+        "row_id": "DUTY-A-BEATS-1-4",
+        "shift": "beats-1-to-4"
+      },
+      {
+        "date": "2026-11-20",
+        "employee_id": "E-7741",
+        "employee_name": "合成同一员",
+        "first_beat": 3,
+        "last_beat": 5,
+        "locker_id": "L-YI-B",
+        "row_id": "DUTY-B-BEATS-3-5",
+        "shift": "beats-3-to-5"
+      }
+    ],
+    "schema": "duty-tape.beat-duty-roster/v1",
+    "signature": {
+      "document_digest": "sha256:44f95db47851925d65e4ea4bbdfe98eea88619645b55daf8e1b610a686fb057c",
+      "mac": "0ac78c919cb78c99d95c901782a86d740778591727eeb9f3939a59f96408eaed",
+      "record_id": "ROSTER-20261120-BEATS",
+      "schema": "duty-tape.beat-duty-roster/v1",
+      "sealer_id": "duty-office",
+      "signed_at_beat": null,
+      "signer_id": "duty-office"
+    },
+    "source_roll_call": "active-duty-roll-call"
+  }
+}
